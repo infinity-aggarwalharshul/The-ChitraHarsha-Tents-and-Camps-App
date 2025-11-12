@@ -1,0 +1,624 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChitraHarsha Prakriti-Tech - Eco Tents & Camps</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configure Tailwind with custom theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-green': '#10b981', // Emerald-500
+                        'brand-teal': '#14b8a6', // Teal-500
+                        'brand-gray': '#111827', // Gray-900
+                        'brand-light': '#f3f4f6', // Gray-100
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%, 100%': { textShadow: '0 0 5px #10b981, 0 0 10px #10b981, 0 0 15px #10b981' },
+                            '50%': { textShadow: '0 0 10px #10b981, 0 0 20px #10b981, 0 0 30px #14b8a6' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    },
+                },
+            },
+        };
+    </script>
+    
+    <!-- Custom Styles for Glassmorphism and Gradients -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0e1a; /* Dark blue-ish background */
+            color: #e5e7eb; /* Gray-200 */
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(45deg, #10b981, #14b8a6, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-text {
+            animation: glow 2.5s ease-in-out infinite alternate;
+        }
+        
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(to right, #10b981, #14b8a6);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: #f3f4f6;
+            background: rgba(55, 65, 81, 0.5);
+            backdrop-filter: blur(4px);
+            border: 1px solid #4b5563;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(75, 85, 99, 0.7);
+            border-color: #6b7280;
+        }
+        
+        /* Modal Styles */
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #111827; /* Gray-900 */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 0.5rem;
+            color: #f3f4f6;
+        }
+        
+        .form-input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #10b981;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Background Gradient Shapes -->
+    <div class="absolute top-0 left-0 w-96 h-96 bg-brand-green/20 rounded-full filter blur-3xl opacity-30 animate-pulse"></div>
+    <div class="absolute bottom-0 right-0 w-72 h-72 bg-brand-teal/20 rounded-full filter blur-3xl opacity-30 animate-pulse animation-delay-3000"></div>
+
+    <div class="relative z-10">
+        <!-- Header / Navigation -->
+        <header class="sticky top-0 z-50">
+            <nav class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-between glass-card p-4 rounded-2xl">
+                    <!-- Logo -->
+                    <a href="#" class="text-2xl font-bold text-white glow-text">
+                        The ChitraHarsha <span class="hero-gradient">Prakriti-Tech</span>
+                    </a>
+                    
+                    <!-- Desktop Nav -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-brand-green transition">Home</a>
+                        <a href="#made-in-india" class="text-gray-300 hover:text-brand-green transition">About</a>
+                        <a href="#features" class="text-gray-300 hover:text-brand-green transition">Features</a>
+                        <a href="#pricing" class="text-gray-300 hover:text-brand-green transition">Plans</a>
+                        <a href="#blog" class="text-gray-300 hover:text-brand-green transition">Blog</a>
+                        <a href="#contact" class="text-gray-300 hover:text-brand-green transition">Contact</a>
+                    </div>
+                    
+                    <!-- Auth Buttons -->
+                    <div class="hidden md:flex items-center space-x-4">
+                        <button onclick="openModal('loginModal')" class="btn-secondary">Login</button>
+                        <button onclick="openModal('loginModal')" class="btn-primary">Get Started</button>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-button" class="text-white focus:outline-none">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu -->
+                <div id="mobile-menu" class="hidden md:hidden mt-2 glass-card rounded-lg p-4">
+                    <a href="#home" class="block py-2 text-gray-300 hover:text-brand-green">Home</a>
+                    <a href="#made-in-india" class="block py-2 text-gray-300 hover:text-brand-green">About</a>
+                    <a href="#features" class="block py-2 text-gray-300 hover:text-brand-green">Features</a>
+                    <a href="#pricing" class="block py-2 text-gray-300 hover:text-brand-green">Plans</a>
+                    <a href="#blog" class="block py-2 text-gray-300 hover:text-brand-green">Blog</a>
+                    <a href="#contact" class="block py-2 text-gray-300 hover:text-brand-green">Contact</a>
+                    <div class="mt-4 flex flex-col space-y-3">
+                        <button onclick="openModal('loginModal')" class="btn-secondary w-full">Login</button>
+                        <button onclick="openModal('loginModal')" class="btn-primary w-full">Get Started</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-6">
+
+            <!-- Hero Section -->
+            <section id="home" class="min-h-screen flex items-center justify-center text-center py-20">
+                <div class="max-w-4xl">
+                    <img src="https://placehold.co/600x400/0a0e1a/10b981?text=Future+Eco-Camp&font=inter" 
+                         alt="Futuristic Eco-Tent" 
+                         class="w-full max-w-lg mx-auto mb-8 rounded-2xl shadow-2xl shadow-brand-green/20 glass-card p-2"
+                         onerror="this.src='https://placehold.co/600x400/0a0e1a/10b981?text=Future+Eco-Camp&font=inter'">
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="hero-gradient">The Future of Camping.</span>
+                        <br>
+                        <span class="text-white">Sustainable. Intelligent.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                        Experience nature with our AI-powered, eco-friendly camps. We use green resources and advanced technology, all proudly <span class="font-semibold text-brand-green">Made in India</span>.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button class="btn-primary text-lg">Explore Hi-Tech Tents</button>
+                        <button class="btn-secondary text-lg">Learn About Green Tech</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="py-20">
+                <h2 class="text-4xl font-bold text-center mb-4">Inbuilt Hi-Tech Facilities</h2>
+                <p class="text-center text-gray-400 mb-12">Powered by Advanced AI, NLP, and Green Technology.</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 21h4v-9h-4v9zm-6 0h4v-9H4v9zM16 12h4v9h-4v-9zM12 21a9 9 0 000-18 9 9 0 000 18z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">AI & NLP Trip Planner</h3>
+                        <p class="text-gray-300">Our advanced NLP model understands your needs to plan the perfect, resource-efficient trip, compliant with all local guidelines.</p>
+                    </div>
+                    
+                    <!-- Feature Card 2 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">3D Camp Visualizer</h3>
+                        <p class="text-gray-300">Use our real-world 3D modeling tech to design and visualize your campsite. Perfect for commercial use and event planning.</p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01M12 16v1m0-1v-.01M12 12v.01m-4.5-1.5a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Blockchain Eco-Certs</h3>
+                        <p class="text-gray-300">We guarantee our "Green Resources" promise. Our supply chain and materials are verified on a private blockchain for full transparency.</p>
+                    </div>
+
+                    <!-- Feature Card 4 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343m11.314 11.314a8 8 0 00-11.314-11.314m11.314 11.314L6.343 7.343"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Green Resource Tech</h3>
+                        <p class="text-gray-300">Our smart tents feature integrated solar panels, atmospheric water generators, and zero-waste disposal systems.</p>
+                    </div>
+
+                    <!-- Feature Card 5 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 002-2v-1a2 2 0 012-2h1.945M10 16v5a2 2 0 002 2 2 2 0 002-2v-5m0 0V9a2 2 0 00-2-2 2 2 0 00-2 2v7m0-7V5a2 2 0 012-2 2 2 0 012 2v2m0 0h1.945a2 2 0 012 2v1a2 2 0 002 2 2 2 0 002-2v-1a2 2 0 012-2H21.945M14 16v5a2 2 0 002 2 2 2 0 002-2v-5"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Quantum-Inspired Logistics</h3>
+                        <p class="text-gray-300">We use next-gen algorithms (inspired by quantum principles) to optimize camp setup logistics, ensuring the lowest carbon footprint.</p>
+                    </div>
+
+                    <!-- Feature Card 6 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6 0V3m-6 4v2m6-2v2m-6 4v2m6-2v2m-6 4v2m6-2v2M3 5h18a2 2 0 012 2v12a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Commercial ML Models</h3>
+                        <p class="text-gray-300">Access our powerful, pre-trained ML models for commercial use, from predictive weather analysis to site suitability scoring.</p>
+                    </div>
+
+                    <!-- NEW Feature Card 7 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v13a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Live Currency Tracker</h3>
+                        <p class="text-gray-300">Live monitoring for currency and crypto conversions, integrated with our commercial payment APIs (ChitraHarshaVPK Pay).</p>
+                    </div>
+                    
+                    <!-- NEW Feature Card 8 (Replaces Placeholder) -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.044a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 13.618v3.19A12.02 12.02 0 0012 22v-3.21c.94.132 1.9.2 2.884.212a12.02 12.02 0 008.618-3.04 12.02 12.02 0 003-8.618 12.02 12.02 0 00-3-8.618z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Quantum-Level Security</h3>
+                        <p class="text-gray-300">Protected with quantum-resistant encryption, active Dark Web monitoring, and AI-driven malware/phishing detection.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- NEW Advanced Analytics & IP Tools Section -->
+            <section id="features-advanced" class="py-20">
+                <h2 class="text-4xl font-bold text-center mb-4">Advanced Analytics & IP Tools</h2>
+                <p class="text-center text-gray-400 mb-12">World-class, dynamic, and powerful features, ready for commercial use.</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Feature Card 1 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7H7m3 0v3"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Idea Novelty Engine</h3>
+                        <p class="text-gray-300">Our proprietary AI (inspired by Google Scholar) searches global databases to analyze your ideas for novelty, patentability, and global impact. (Copyright & Trademark Protected Tech).</p>
+                    </div>
+                    
+                    <!-- Feature Card 2 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10m16-10v10M9 3v18m6-18v18M12 3v18M4 7h16M4 17h16M9 7h6M9 17h6"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Petabyte-Scale SQL Database</h3>
+                        <p class="text-gray-300">"10 Trillion SQL Support." Our dynamic app runs on a petabyte-scale, Google-based cloud database, offering lightning-fast queries and massive scalability for all commercial data.</p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Dynamic Data Compression</h3>
+                        <p class="text-gray-300">Innovative, lightweight data storage strategies. Our systems compress data to the smallest possible size without losing originality, making the app powerful and lightning-fast.</p>
+                    </div>
+
+                    <!-- Feature Card 4 -->
+                    <div class="glass-card p-6">
+                        <div class="p-3 bg-brand-green/20 rounded-full w-12 h-12 flex items-center justify-center mb-4 border border-brand-green/30">
+                            <svg class="w-6 h-6 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM5 14l1-1 1 1 2-2 1 1 1-1 2 2 1-1 1 1 2-2 1 1"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3">Auto-Updating Intelligence</h3>
+                        <p class="text-gray-300">Our platform features an auto-update module. All AI/ML models, security protocols, and data libraries are trained and updated in real-time with the latest relevant data.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Made in India Section -->
+            <section id="made-in-india" class="py-20">
+                <div class="glass-card p-10 md:p-16 rounded-3xl flex flex-col lg:flex-row items-center justify-between gap-10">
+                    <div class="lg:w-1/2 text-center lg:text-left">
+                        <h2 class="text-4xl font-bold mb-4">Proudly <span class="hero-gradient">Made in India</span></h2>
+                        <p class="text-lg text-gray-300 mb-6">
+                            ChitraHarsha Prakriti-Tech is a 100% Indian-built platform. We are fully compliant with all Indian Government rules, acts, and data policies, hosting data securely on Indian-based cloud servers.
+                        </p>
+                        <p class="text-gray-400">We are committed to building world-class technology that solves real-world problems, from right here in India.</p>
+                        <button class="btn-primary mt-8">Learn Our Story</button>
+                    </div>
+                    <div class="lg:w-1/3">
+                        <img src="https://placehold.co/400x400/0a0e1a/FFFFFF?text=Made+in+India&font=inter" 
+                             alt="Made in India" 
+                             class="w-full rounded-full shadow-2xl shadow-brand-teal/20"
+                             onerror="this.src='https://placehold.co/400x400/0a0e1a/FFFFFF?text=Made+in+India&font=inter'">
+                    </div>
+                </div>
+            </section>
+
+            <!-- NEW Blog Section -->
+            <section id="blog" class="py-20">
+                <h2 class="text-4xl font-bold text-center mb-4">Our SEO-Ranked Blog</h2>
+                <p class="text-center text-gray-400 mb-12">Expert insights (1500+ words) on AI, Green Tech, and future-ready strategies.</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Blog Card 1 -->
+                    <div class="glass-card overflow-hidden">
+                        <img src="https://placehold.co/600x400/10b981/0a0e1a?text=Eco-Camps&font=inter" alt="Blog Post Image 1" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/10b981/0a0e1a?text=Eco-Camps&font=inter'">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3">The Future of Green Tech: How AI and Sustainable Resources are Creating the Camps of Tomorrow</h3>
+                            <p class="text-gray-400 mb-4">Our analysis on the intersection of AI-driven logistics and new, blockchain-verified green materials... (1650 words)</p>
+                            <button onclick="openModal('blogModal')" class="font-semibold text-brand-green hover:text-brand-teal">Read More &rarr;</button>
+                        </div>
+                    </div>
+                    <!-- Blog Card 2 -->
+                    <div class="glass-card overflow-hidden">
+                        <img src="https://placehold.co/600x400/14b8a6/0a0e1a?text=AI+Logistics&font=inter" alt="Blog Post Image 2" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/14b8a6/0a0e1a?text=AI+Logistics&font=inter'">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3">SEO Strategies for 2026: Why Our "Idea Novelty Engine" is a Game Changer for R&D</h3>
+                            <p class="text-gray-400 mb-4">A deep dive into how we built our patentable AI search tool and the SEO marketing strategies... (1800 words)</p>
+                            <button class="font-semibold text-brand-green hover:text-brand-teal">Read More &rarr;</button>
+                        </div>
+                    </div>
+                    <!-- Blog Card 3 -->
+                    <div class="glass-card overflow-hidden">
+                        <img src="https://placehold.co/600x400/34d399/0a0e1a?text=Data+Security&font=inter" alt="Blog Post Image 3" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/34d399/0a0e1a?text=Data+Security&font=inter'">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3">Beyond Encryption: What "Quantum Security" and "10 Trillion SQL" Mean for Your Data</h3>
+                            <p class="text-gray-400 mb-4">Exploring the future of data integrity, from dark web monitoring to petabyte-scale analysis... (1520 words)</p>
+                            <button class="font-semibold text-brand-green hover:text-brand-teal">Read More &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NEW Careers Section -->
+            <section id="careers" class="py-20">
+                <h2 class="text-4xl font-bold text-center mb-4">Careers: Join Our Mission</h2>
+                <p class="text-center text-gray-400 mb-12">We're hiring across all departments. Be part of the future of green tech. (Based on your PDF departments)</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Career Card 1 -->
+                    <div class="glass-card p-6 text-center">
+                        <h3 class="text-2xl font-semibold mb-3">AI & Data Science</h3>
+                        <p class="text-gray-400 mb-4">Work with our advanced AI, ML, and NLP models. (Data Scientists, Data Analysts)</p>
+                        <button class="btn-secondary w-full">View Openings</button>
+                    </div>
+                    <!-- Career Card 2 -->
+                    <div class="glass-card p-6 text-center">
+                        <h3 class="text-2xl font-semibold mb-3">Finance & Ops</h3>
+                        <p class="text-gray-400 mb-4">Manage our commercial models, UPI, and crypto transactions. (Finance Dept.)</p>
+                        <button class="btn-secondary w-full">View Openings</button>
+                    </div>
+                    <!-- Career Card 3 -->
+                    <div class="glass-card p-6 text-center">
+                        <h3 class="text-2xl font-semibold mb-3">R&D</h3>
+                        <p class="text-gray-400 mb-4">Innovate with green resources, 3D modeling, and blockchain. (Researchers)</p>
+                        <button class="btn-secondary w-full">View Openings</button>
+                    </div>
+                    <!-- Career Card 4 -->
+                    <div class="glass-card p-6 text-center">
+                        <h3 class="text-2xl font-semibold mb-3">HR & Admin</h3>
+                        <p class="text-gray-400 mb-4">Help us build and manage our world-class, 'Made in India' team. (HR Dept.)</p>
+                        <button class="btn-secondary w-full">View Openings</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-20">
+                <div class="glass-card max-w-3xl mx-auto p-8 md:p-12">
+                    <h2 class="text-4xl font-bold text-center mb-4">Get in Touch</h2>
+                    <p class="text-center text-gray-400 mb-10">Have questions about our technology or commercial plans? Reach out.</p>
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                                <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                <input type="email" id="email" class="form-input" placeholder="your.email@company.com" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                            <textarea id="message" rows="5" class="form-input" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn-primary text-lg w-full md:w-auto">Send Message</button>
+                        </div>
+                        <p id="contact-success" class="text-center text-brand-green mt-4" style="display: none;">Thank you! Your message has been sent.</p>
+                    </form>
+                </div>
+            </section>
+        </main>
+        
+        <!-- AI Chatbot Button -->
+        <button title="Chat with AI Guide" class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-gradient-to-r from-brand-green to-brand-teal rounded-full flex items-center justify-center shadow-lg shadow-brand-green/40 animate-float">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.939L3 21l1.939-3.745A9.963 9.963 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+        </button>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-700/50 mt-20">
+            <div class="container mx-auto px-6 py-12">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div>
+                        <a href="#" class="text-2xl font-bold text-white glow-text">
+                            The ChitraHarsha <span class="hero-gradient">Prakriti-Tech</span>
+                        </a>
+                        <p class="text-gray-400 mt-4">The Future of Sustainable, Intelligent Camping. A ChitraHarshaVPK Venture.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#features" class="text-gray-400 hover:text-brand-green">Features</a></li>
+                            <li><a href="#pricing" class="text-gray-400 hover:text-brand-green">Pricing</a></li>
+                            <li><a href="#blog" class="text-gray-400 hover:text-brand-green">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white mb-4">Legal & Support</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#faq" onclick="event.preventDefault(); openModal('faqModal')" class="text-gray-400 hover:text-brand-green cursor-pointer">FAQs</a></li>
+                            <li><a href="#privacy" onclick="event.preventDefault(); openModal('privacyModal')" class="text-gray-400 hover:text-brand-green cursor-pointer">Privacy Policy</a></li>
+                            <li><a href="#terms" onclick="event.preventDefault(); openModal('termsModal')" class="text-gray-400 hover:text-brand-green cursor-pointer">Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-white mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <!-- Social Icons (Placeholders) -->
+                            <a href="#" class="text-gray-400 hover:text-brand-green"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96s4.46 9.96 9.96 9.96 9.96-4.46 9.96-9.96S17.5 2.04 12 2.04zM16.1 7.72h-1.48c-.9 0-1.07.43-1.07.9v1.28h2.5L15.8 12h-2.22v5.6h-2.68V12H8.9v-2.12h2.22V8.8c0-2.16 1.28-3.35 3.23-3.35 1.5 0 2.3.1.2.16v2.1z"/></svg></a>
+                            <a href="#" class="text-gray-400 hover:text-brand-green"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.34-1.6.57-2.46.68.88-.53 1.56-1.37 1.88-2.38-.83.49-1.74.85-2.7 1.04C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.27 0 .34.04.67.11.98-3.56-.18-6.7-1.89-8.8-4.47-.37.63-.58 1.37-.58 2.15 0 1.48.75 2.79 1.9 3.55-.7-.02-1.36-.2-1.93-.53v.05c0 2.07 1.47 3.8 3.42 4.19-.36.1-.74.15-1.13.15-.27 0-.54-.03-.8-.08.54 1.7 2.1 2.94 3.95 2.97-1.46 1.15-3.3 1.83-5.3 1.83-.34 0-.68-.02-1.02-.06 1.9 1.22 4.15 1.93 6.56 1.93 7.88 0 12.2-6.54 12.2-12.2 0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.2z"/></svg></a>
+                            <a href="#" class="text-gray-400 hover:text-brand-green"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.14 14.6H13.5v-7.3h2.64v-2.2H13.5V6.1c0-.5.2-.7.6-.7h1.9V3.5h-2.5c-2.7 0-3.9 1.2-3.9 3.6v2.2H7.9v2.2h1.7v7.3H6.86V3.8h9.28v12.8z"/></svg></a>
+                </div>
+                </div>
+                <div class="mt-8 text-center text-gray-500">
+                    &copy; 2025 ChitraHarsha Prakriti-Tech. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Login/Sign Up Modal -->
+    <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" style="display: none;">
+        <div class="modal-content w-full max-w-md p-8 rounded-2xl shadow-2xl shadow-brand-green/30">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">New User Registration</h2>
+                <button onclick="closeModal('loginModal')" class="text-gray-400 hover:text-white">&times;</button>
+            </div>
+            <p class="text-gray-400 mb-6">Create your account to access hi-tech features. (Mock form based on your PDF).</p>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-gray-300 mb-2">Username (Email/Mobile)</label>
+                    <input type="text" id="login-email" class="form-input" placeholder="you@email.com">
+                </div>
+                <div>
+                    <label for="login-pass" class="block text-sm font-medium text-gray-300 mb-2">Create Password</label>
+                    <input type="password" id="login-pass" class="form-input" placeholder="8+ characters">
+                </div>
+                <!-- NEW Registration Type Dropdown -->
+                <div>
+                    <label for="reg-type" class="block text-sm font-medium text-gray-300 mb-2">Registration Type</label>
+                    <select id="reg-type" class="form-input">
+                        <option value="user">General User</option>
+                        <option value="job">Job Applicant</option>
+                    </select>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <input type="text" class="form-input w-2/3" placeholder="Enter OTP">
+                    <button type="button" class="btn-secondary w-1/3">Get OTP</button>
+                </div>
+                <div>
+                    <label for="login-passkey" class="block text-sm font-medium text-gray-300 mb-2">Passkey</label>
+                    <input type="text" id="login-passkey" class="form-input" placeholder="Special Authenticator ID">
+                </div>
+                <div class="pt-4">
+                    <button type="submit" class="btn-primary w-full text-lg">Create Account</button>
+                </div>
+                <p class="text-sm text-gray-500 text-center pt-2">Your data is secured with our advanced Blockchain Management System.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- NEW Blog Post Modal -->
+    <div id="blogModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" style="display: none;">
+        <div class="modal-content w-full max-w-3xl p-8 rounded-2xl shadow-2xl shadow-brand-green/30 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 sticky top-0 bg-gray-900/80 backdrop-blur-sm -mt-8 -mx-8 -mb-4 px-8 py-6 z-10">
+                <h2 class="text-2xl font-bold text-white">The Future of Green Tech: How AI and Sustainable Resources are Creating the Camps of Tomorrow</h2>
+                <button onclick="closeModal('blogModal')" class="text-gray-400 hover:text-white text-4xl">&times;</button>
+            </div>
+            <div class="mt-8 text-gray-300 prose prose-invert prose-lg">
+                <img src="https://placehold.co/800x400/10b981/0a0e1a?text=Innovative+Eco-Tent+Design&font=inter" alt="Innovative realistic image of an eco-tent" class="rounded-lg mb-6 w-full" onerror="this.src='https://placehold.co/800x400/10b981/0a0e1a?text=Innovative+Eco-Tent+Design&font=inter'">
+                
+                <p class="mb-4">This is a sample of our SEO-ranked, 1500+ word blog content. This article explores the innovative strategies The ChitraHarsha Prakriti-Tech is pioneering to merge high technology with deep sustainability...</p>
+                
+                <h4 class="text-white font-semibold mb-3">Section 1: The AI-Driven Itinerary</h4>
+                <p class="mb-4">Our Natural Language Processing (NLP) models are not just chatbots. They are sophisticated analysis tools that ingest real-time data from Indian government environmental databases, check weather patterns, and analyze user requests to build 100% compliant and resource-efficient travel plans. This is a core part of our future-ready, commercial-use platform.</p>
+
+                <h4 class="text-white font-semibold mb-3">Section 2: Blockchain-Verified Green Resources</h4>
+                <p class="mb-4">"Green" is not just a marketing term for us. It's a guarantee. We use a private blockchain to track our entire supply chain, from the procurement of recycled composites to the solar panels on our tents. This provides an immutable, transparent, and patentable system for verifying our sustainability claims.</p>
+
+                <h4 class="text-white font-semibold mb-3">Section 3: The Power of Lightweight, Dynamic Data</h4>
+                <p class="mb-4">To make this all work, our platform must be "lightning-fast." We've developed innovative, dynamic data compression algorithms that make our 3D visualization models light and fast, without losing originality. This, combined with our petabyte-scale SQL database, ensures a seamless user experience, from the individual camper to the large-scale commercial client.</p>
+
+                <p class="text-xs text-gray-500 mt-10 border-t border-gray-700 pt-4">
+                    This content is trademark and copyright protected. © 2025 The ChitraHarshaVPK Ventures. All rights reserved. Unauthorized reproduction or use of our "Idea Novelty Engine" or other proprietary technology is strictly prohibited.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Mobile Menu Toggle
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        // Close modal when clicking on backdrop
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) {
+                    closeModal(backdrop.id);
+                }
+            });
+        });
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('contact-success').style.display = 'block';
+            contactForm.reset();
+            setTimeout(() => {
+                document.getElementById('contact-success').style.display = 'none';
+            }, 3000);
+        });
+
+        // Login Form Submission (Mock)
+        const loginForm = document.getElementById('login-form');
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Registration form submitted (mock)! In a real app, this would connect to your secure Google/Indian Cloud Database.');
+            closeModal('loginModal');
+        });
+    </script>
+</body>
+</html>
